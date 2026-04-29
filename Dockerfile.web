@@ -1,0 +1,17 @@
+FROM node:20-bookworm-slim
+
+WORKDIR /app
+
+COPY package.json package-lock.json tsconfig.base.json eslint.config.mjs ./
+COPY apps/web/package.json apps/web/package.json
+COPY apps/node/package.json apps/node/package.json
+COPY packages/shared/package.json packages/shared/package.json
+COPY contracts/package.json contracts/package.json
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev", "--workspace", "@decentdraw/web", "--", "--hostname", "0.0.0.0"]

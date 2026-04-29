@@ -1,0 +1,40 @@
+{
+  "name": "decentdraw",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "npm@11.6.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "contracts"
+  ],
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev --workspace @decentdraw/web",
+    "dev:node": "npm run dev --workspace @decentdraw/node",
+    "dev:contracts": "npm run node --workspace @decentdraw/contracts",
+    "demo:start": "powershell -ExecutionPolicy Bypass -File ./scripts/demo-start.ps1",
+    "demo:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/demo-stop.ps1",
+    "demo:status": "powershell -ExecutionPolicy Bypass -File ./scripts/demo-status.ps1",
+    "build": "npm run build --workspace @decentdraw/shared && npm run build --workspace @decentdraw/node && npm run build --workspace @decentdraw/contracts && npm run build --workspace @decentdraw/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@next/eslint-plugin-next": "^15.2.4",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.3",
+    "@typescript-eslint/eslint-plugin": "^8.30.1",
+    "@typescript-eslint/parser": "^8.30.1",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.2.4",
+    "globals": "^16.0.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

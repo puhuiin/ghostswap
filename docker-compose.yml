@@ -1,0 +1,26 @@
+services:
+  node:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    env_file:
+      - ./apps/node/.env.example
+    ports:
+      - "8787:8787"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on:
+      - node
+    env_file:
+      - ./apps/web/.env.example
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules

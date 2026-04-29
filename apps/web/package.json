@@ -1,0 +1,25 @@
+{
+  "name": "@decentdraw/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@decentdraw/shared": "file:../../packages/shared",
+    "clsx": "^2.1.1",
+    "ethers": "^6.14.3",
+    "lucide-react": "^0.503.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.3.0",
+    "zustand": "^5.0.3"
+  }
+}
+

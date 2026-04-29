@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.next
+dist
+cache
+.git
+.demo
+coverage
+contracts/artifacts
+contracts/cache
+apps/web/public/mock-ipfs
